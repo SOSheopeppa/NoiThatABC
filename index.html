@@ -2,895 +2,1062 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Công ty TNHH Trang Trí Nội Thất ABC</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f7f7f5;
-    color: #252525;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-header {
-    background: #fff;
-    padding: 18px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 12px #00000010;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #b18a55;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    display: block;
-    font-size: 10px;
-    color: #555;
-    letter-spacing: 1px;
-    margin-top: 4px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #333;
-    margin: 0 13px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #b18a55;
-}
-
-.cart-button {
-    background: #b18a55;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 3px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.banner {
-    min-height: 570px;
-    background:
-    linear-gradient(90deg, #000000b8, #00000030),
-    url("https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1800&q=85");
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding: 60px 9%;
-    color: white;
-}
-
-.banner-content {
-    max-width: 600px;
-}
-
-.banner small {
-    color: #e3c18d;
-    letter-spacing: 4px;
-    font-size: 13px;
-}
-
-.banner h1 {
-    font-size: 48px;
-    line-height: 1.25;
-    margin: 22px 0;
-}
-
-.banner p {
-    line-height: 1.8;
-    color: #eee;
-    font-size: 16px;
-}
-
-.main-button {
-    display: inline-block;
-    margin-top: 30px;
-    background: #b18a55;
-    color: white;
-    text-decoration: none;
-    padding: 15px 30px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.main-button:hover {
-    background: #8e693a;
-}
-
-.section {
-    padding: 75px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.section-title small {
-    color: #b18a55;
-    letter-spacing: 3px;
-    font-weight: bold;
-}
-
-.section-title h2 {
-    font-size: 32px;
-    margin: 13px 0;
-}
-
-.section-title p {
-    color: #777;
-    font-size: 14px;
-}
-
-.intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.intro img {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-}
-
-.intro h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-.intro p {
-    line-height: 1.9;
-    color: #666;
-    margin-bottom: 15px;
-}
-
-.products {
-    background: #fff;
-}
-
-.filter-area {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-.filter-area input,
-.filter-area select {
-    padding: 12px 15px;
-    border: 1px solid #ddd;
-    outline: none;
-    background: white;
-    border-radius: 3px;
-}
-
-.filter-area input {
-    width: 260px;
-}
-
-.product-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.product-card {
-    background: white;
-    border: 1px solid #eee;
-    transition: 0.3s;
-}
-
-.product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 30px #00000012;
-}
-
-.product-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    background: #f3f1ed;
-}
-
-.product-info {
-    padding: 20px;
-}
-
-.product-info small {
-    color: #b18a55;
-    font-weight: bold;
-}
-
-.product-info h3 {
-    margin: 10px 0;
-    font-size: 18px;
-}
-
-.product-info p {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 42px;
-}
-
-.price {
-    color: #b18a55;
-    font-size: 20px;
-    font-weight: bold;
-    margin: 15px 0;
-}
-
-.add-button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    background: #252525;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.add-button:hover {
-    background: #b18a55;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    text-align: center;
-}
-
-.feature {
-    padding: 30px 20px;
-    background: white;
-}
-
-.feature .symbol {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.feature h3 {
-    margin-bottom: 10px;
-}
-
-.feature p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.contact {
-    background: #252525;
-    color: white;
-    text-align: center;
-}
-
-.contact p {
-    color: #ccc;
-    line-height: 2;
-    margin: 10px 0;
-}
-
-.contact h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-footer {
-    background: #171717;
-    color: #aaa;
-    text-align: center;
-    padding: 22px;
-    font-size: 13px;
-}
-
-/* GIỎ HÀNG */
-.cart-panel {
-    position: fixed;
-    top: 0;
-    right: -450px;
-    width: 400px;
-    max-width: 100%;
-    height: 100%;
-    background: white;
-    z-index: 300;
-    padding: 25px;
-    box-shadow: -5px 0 20px #00000020;
-    transition: 0.3s;
-    overflow-y: auto;
-}
-
-.cart-panel.active {
-    right: 0;
-}
-
-.cart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 15px;
-}
-
-.close-button {
-    border: none;
-    background: none;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-    font-size: 14px;
-}
-
-.cart-item button {
-    border: none;
-    color: red;
-    background: none;
-    cursor: pointer;
-}
-
-.cart-total {
-    margin: 25px 0;
-    font-size: 19px;
-    font-weight: bold;
-    color: #b18a55;
-}
-
-.order-form input,
-.order-form textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ddd;
-    outline: none;
-}
-
-.order-form textarea {
-    height: 75px;
-    resize: vertical;
-}
-
-.order-form button {
-    width: 100%;
-    padding: 14px;
-    background: #b18a55;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #252525;
-    color: white;
-    padding: 14px 25px;
-    border-radius: 4px;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s;
-    z-index: 500;
-}
-
-.toast.show {
-    opacity: 1;
-}
-
-/* GIAO DIỆN ĐIỆN THOẠI */
-@media (max-width: 768px) {
-    header {
-        flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px 5%;
-    }
-
-    nav {
-        width: 100%;
-        order: 3;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
-        font-size: 12px;
-    }
-
-    .banner {
-        min-height: 470px;
-        padding: 40px 7%;
-    }
-
-    .banner h1 {
-        font-size: 34px;
-    }
-
-    .intro {
-        grid-template-columns: 1fr;
-    }
-
-    .product-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .product-card img {
-        height: 170px;
-    }
-
-    .product-info {
-        padding: 12px;
-    }
-
-    .product-info h3 {
-        font-size: 15px;
-    }
-
-    .price {
-        font-size: 16px;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 50px 5%;
-    }
-}
-
-@media (max-width: 380px) {
-    .product-list {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công ty TNHH Trang Trí Nội Thất ABC</title>
+
+    <style>
+        /* CAI DAT CHUNG */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7f5;
+            color: #252525;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* DAU TRANG */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px #00000010;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #b18a55;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 13px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b18a55;
+        }
+
+        .nut-gio-hang {
+            background: #b18a55;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* BANNER */
+        .banner {
+            min-height: 570px;
+            background:
+                linear-gradient(90deg, #000000b8, #00000030),
+                url("https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 9%;
+            color: white;
+        }
+
+        .noi-dung-banner {
+            max-width: 600px;
+        }
+
+        .banner small {
+            color: #e3c18d;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            line-height: 1.25;
+            margin: 22px 0;
+        }
+
+        .banner p {
+            line-height: 1.8;
+            color: #eee;
+            font-size: 16px;
+        }
+
+        .nut-chinh {
+            display: inline-block;
+            margin-top: 30px;
+            background: #b18a55;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nut-chinh:hover {
+            background: #8e693a;
+        }
+
+        /* CAC KHU VUC */
+        .khu-vuc {
+            padding: 75px 7%;
+        }
+
+        .tieu-de-khu-vuc {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tieu-de-khu-vuc small {
+            color: #b18a55;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .tieu-de-khu-vuc h2 {
+            font-size: 32px;
+            margin: 13px 0;
+        }
+
+        .tieu-de-khu-vuc p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* GIOI THIEU */
+        .gioi-thieu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .gioi-thieu img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+        }
+
+        .gioi-thieu h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .gioi-thieu p {
+            line-height: 1.9;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* SAN PHAM */
+        .khu-vuc-san-pham {
+            background: white;
+        }
+
+        .khu-vuc-tim-kiem {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .khu-vuc-tim-kiem input,
+        .khu-vuc-tim-kiem select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            outline: none;
+            background: white;
+            border-radius: 3px;
+        }
+
+        .khu-vuc-tim-kiem input {
+            width: 260px;
+        }
+
+        .danh-sach-san-pham {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .the-san-pham {
+            background: white;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .the-san-pham:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px #00000012;
+        }
+
+        .the-san-pham img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f3f1ed;
+        }
+
+        .thong-tin-san-pham {
+            padding: 20px;
+        }
+
+        .thong-tin-san-pham small {
+            color: #b18a55;
+            font-weight: bold;
+        }
+
+        .thong-tin-san-pham h3 {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .thong-tin-san-pham p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .gia-ban {
+            color: #b18a55;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .nut-them-gio {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #252525;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nut-them-gio:hover {
+            background: #b18a55;
+        }
+
+        /* UU DIEM */
+        .danh-sach-uu-diem {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .the-uu-diem {
+            padding: 30px 20px;
+            background: white;
+        }
+
+        .bieu-tuong {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .the-uu-diem h3 {
+            margin-bottom: 10px;
+        }
+
+        .the-uu-diem p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* LIEN HE */
+        .lien-he {
+            background: #252525;
+            color: white;
+            text-align: center;
+        }
+
+        .lien-he p {
+            color: #ccc;
+            line-height: 2;
+            margin: 10px 0;
+        }
+
+        .lien-he h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* CHAN TRANG */
+        footer {
+            background: #171717;
+            color: #aaa;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        /* GIO HANG */
+        .khung-gio-hang {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 300;
+            padding: 25px;
+            box-shadow: -5px 0 20px #00000020;
+            transition: 0.3s;
+            overflow-y: auto;
+        }
+
+        .khung-gio-hang.dang-mo {
+            right: 0;
+        }
+
+        .dau-gio-hang {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .nut-dong {
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .san-pham-trong-gio {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            font-size: 14px;
+        }
+
+        .san-pham-trong-gio button {
+            border: none;
+            color: red;
+            background: none;
+            cursor: pointer;
+        }
+
+        .tong-tien {
+            margin: 25px 0;
+            font-size: 19px;
+            font-weight: bold;
+            color: #b18a55;
+        }
+
+        .form-dat-hang input,
+        .form-dat-hang textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        .form-dat-hang textarea {
+            height: 75px;
+            resize: vertical;
+        }
+
+        .form-dat-hang button {
+            width: 100%;
+            padding: 14px;
+            background: #b18a55;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* THONG BAO */
+        .thong-bao {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #252525;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 500;
+        }
+
+        .thong-bao.hien-thi {
+            opacity: 1;
+        }
+
+        /* GIAO DIEN DIEN THOAI */
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+
+            nav {
+                width: 100%;
+                order: 3;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .banner {
+                min-height: 470px;
+                padding: 40px 7%;
+            }
+
+            .banner h1 {
+                font-size: 34px;
+            }
+
+            .gioi-thieu {
+                grid-template-columns: 1fr;
+            }
+
+            .danh-sach-san-pham {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .the-san-pham img {
+                height: 170px;
+            }
+
+            .thong-tin-san-pham {
+                padding: 12px;
+            }
+
+            .thong-tin-san-pham h3 {
+                font-size: 15px;
+            }
+
+            .gia-ban {
+                font-size: 16px;
+            }
+
+            .danh-sach-uu-diem {
+                grid-template-columns: 1fr;
+            }
+
+            .khu-vuc {
+                padding: 50px 5%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .danh-sach-san-pham {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        ABC
-        <span>TRANG TRÍ NỘI THẤT</span>
-    </div>
+    <!-- DAU TRANG -->
+    <header>
+        <div class="logo">
+            ABC
+            <span>TRANG TRÍ NỘI THẤT</span>
+        </div>
 
-    <nav>
-        <a href="#home">TRANG CHỦ</a>
-        <a href="#about">GIỚI THIỆU</a>
-        <a href="#products">SẢN PHẨM</a>
-        <a href="#contact">LIÊN HỆ</a>
-    </nav>
+        <nav>
+            <a href="#trang-chu">TRANG CHỦ</a>
+            <a href="#gioi-thieu">GIỚI THIỆU</a>
+            <a href="#san-pham">SẢN PHẨM</a>
+            <a href="#lien-he">LIÊN HỆ</a>
+        </nav>
 
-    <button class="cart-button" onclick="openCart()">
-        Giỏ hàng (<span id="cart-count">0</span>)
-    </button>
-</header>
+        <button class="nut-gio-hang" onclick="moGioHang()">
+            Giỏ hàng (<span id="so-luong-gio">0</span>)
+        </button>
+    </header>
 
-<!-- BANNER -->
-<section class="banner" id="home">
-    <div class="banner-content">
-        <small>ABC BATHROOM COLLECTION</small>
-        <h1>Nâng Tầm Không Gian Phòng Tắm</h1>
-        <p>
-            Chuyên kinh doanh bồn cầu và thiết bị vệ sinh cao cấp.
-            Mang đến những sản phẩm hiện đại, tinh tế và tiện nghi
-            cho mọi không gian sống.
-        </p>
-        <a href="#products" class="main-button">KHÁM PHÁ SẢN PHẨM</a>
-    </div>
-</section>
+    <!-- BANNER -->
+    <section class="banner" id="trang-chu">
+        <div class="noi-dung-banner">
+            <small>THIẾT BỊ VỆ SINH ABC</small>
 
-<!-- GIỚI THIỆU -->
-<section class="section" id="about">
-    <div class="intro">
-        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
-             alt="Không gian phòng tắm hiện đại">
-
-        <div>
-            <small style="color:#b18a55;letter-spacing:3px;">
-                VỀ CHÚNG TÔI
-            </small>
-
-            <h2>Công Ty TNHH Trang Trí Nội Thất ABC</h2>
+            <h1>
+                Nâng Tầm Không Gian Phòng Tắm
+            </h1>
 
             <p>
-                ABC tự hào là đơn vị kinh doanh các dòng bồn cầu
-                và thiết bị vệ sinh phục vụ nhu cầu xây dựng,
-                trang trí và hoàn thiện không gian sống.
+                Chuyên kinh doanh bồn cầu và thiết bị vệ sinh cao cấp.
+                Mang đến những sản phẩm hiện đại, tinh tế và tiện nghi
+                cho mọi không gian sống.
             </p>
 
-            <p>
-                Chúng tôi hướng đến những sản phẩm có thiết kế
-                hiện đại, chất lượng tốt, tính thẩm mỹ cao và
-                phù hợp với nhiều phong cách nội thất.
-            </p>
-
-            <p>
-                Sự hài lòng của khách hàng là tiêu chí hàng đầu
-                trong hoạt động kinh doanh của chúng tôi.
-            </p>
-
-            <a href="#contact" class="main-button">LIÊN HỆ NGAY</a>
+            <a href="#san-pham" class="nut-chinh">
+                KHÁM PHÁ SẢN PHẨM
+            </a>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- SẢN PHẨM -->
-<section class="section products" id="products">
+    <!-- GIOI THIEU -->
+    <section class="khu-vuc" id="gioi-thieu">
+        <div class="gioi-thieu">
 
-    <div class="section-title">
-        <small>ABC PRODUCTS</small>
-        <h2>Sản Phẩm Nổi Bật</h2>
-        <p>Khám phá các mẫu bồn cầu hiện đại dành cho gia đình bạn</p>
-    </div>
+            <img
+                src="https://vcdn1-kinhdoanh.vnecdn.net/2022/12/02/image005-9063-1669969838.png?w=1020&h=0&q=100&dpr=1&fit=crop&s=Pyn5UHHSeItpbvh7m7GyMw"
+                alt="Không gian phòng tắm hiện đại">
 
-    <div class="filter-area">
-        <input type="text" id="search" placeholder="Tìm kiếm sản phẩm..."
-               oninput="showProducts()">
+            <div>
+                <small style="color:#b18a55;letter-spacing:3px;">
+                    VỀ CHÚNG TÔI
+                </small>
 
-        <select id="category" onchange="showProducts()">
-            <option value="all">Tất cả sản phẩm</option>
-            <option value="motkhoi">Bồn cầu một khối</option>
-            <option value="haikhoi">Bồn cầu hai khối</option>
-            <option value="thongminh">Bồn cầu thông minh</option>
-        </select>
-    </div>
+                <h2>
+                    Công Ty TNHH Trang Trí Nội Thất ABC
+                </h2>
 
-    <div class="product-list" id="product-list"></div>
+                <p>
+                    ABC tự hào là đơn vị kinh doanh các dòng bồn cầu
+                    và thiết bị vệ sinh phục vụ nhu cầu xây dựng,
+                    trang trí và hoàn thiện không gian sống.
+                </p>
 
-</section>
+                <p>
+                    Chúng tôi hướng đến những sản phẩm có thiết kế
+                    hiện đại, chất lượng tốt, tính thẩm mỹ cao và
+                    phù hợp với nhiều phong cách nội thất.
+                </p>
 
-<!-- ƯU ĐIỂM -->
-<section class="section">
-    <div class="section-title">
-        <small>WHY CHOOSE ABC</small>
-        <h2>Vì Sao Chọn Chúng Tôi?</h2>
-    </div>
+                <p>
+                    Sự hài lòng của khách hàng là tiêu chí hàng đầu
+                    trong hoạt động kinh doanh của chúng tôi.
+                </p>
 
-    <div class="features">
-        <div class="feature">
-            <div class="symbol">✦</div>
-            <h3>Sản Phẩm Chất Lượng</h3>
-            <p>Chú trọng chất lượng, thiết kế và độ bền của từng sản phẩm.</p>
-        </div>
-
-        <div class="feature">
-            <div class="symbol">◇</div>
-            <h3>Giá Cả Hợp Lý</h3>
-            <p>Nhiều mẫu mã và phân khúc giá phù hợp với nhu cầu khách hàng.</p>
-        </div>
-
-        <div class="feature">
-            <div class="symbol">✓</div>
-            <h3>Tư Vấn Tận Tình</h3>
-            <p>Hỗ trợ khách hàng lựa chọn sản phẩm phù hợp với không gian.</p>
-        </div>
-    </div>
-</section>
-
-<!-- LIÊN HỆ -->
-<section class="section contact" id="contact">
-    <small style="color:#d5b47e;letter-spacing:3px;">CONTACT ABC</small>
-    <h2>Liên Hệ Với Chúng Tôi</h2>
-
-    <p><strong>CÔNG TY TNHH TRANG TRÍ NỘI THẤT ABC</strong></p>
-    <p>Địa chỉ: Vui lòng cập nhật địa chỉ công ty</p>
-    <p>Hotline: 09xx xxx xxx</p>
-    <p>Email: abc@gmail.com</p>
-
-    <a href="#products" class="main-button">XEM SẢN PHẨM</a>
-</section>
-
-<footer>
-    © 2026 Công ty TNHH Trang Trí Nội Thất ABC. All Rights Reserved.
-</footer>
-
-<!-- KHUNG GIỎ HÀNG -->
-<div class="cart-panel" id="cart-panel">
-
-    <div class="cart-header">
-        <h2>Giỏ hàng của bạn</h2>
-        <button class="close-button" onclick="closeCart()">×</button>
-    </div>
-
-    <div id="cart-items"></div>
-
-    <div class="cart-total">
-        Tổng tiền: <span id="total">0đ</span>
-    </div>
-
-    <h3 style="margin-bottom:15px;">Thông tin đặt hàng</h3>
-
-    <form class="order-form" onsubmit="order(event)">
-        <input type="text" id="customer-name"
-               placeholder="Họ và tên" required>
-
-        <input type="tel" id="customer-phone"
-               placeholder="Số điện thoại" required>
-
-        <textarea id="customer-address"
-                  placeholder="Địa chỉ nhận hàng" required></textarea>
-
-        <button type="submit">XÁC NHẬN ĐẶT HÀNG</button>
-    </form>
-
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-
-// DANH SÁCH SẢN PHẨM
-const products = [
-    {
-        id: 1,
-        name: "Bồn Cầu Một Khối ABC-01",
-        category: "motkhoi",
-        price: 3500000,
-        image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=85",
-        description: "Thiết kế liền khối sang trọng, dễ vệ sinh."
-    },
-    {
-        id: 2,
-        name: "Bồn Cầu Một Khối ABC-02",
-        category: "motkhoi",
-        price: 4200000,
-        image: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=85",
-        description: "Kiểu dáng hiện đại, phù hợp nhiều không gian."
-    },
-    {
-        id: 3,
-        name: "Bồn Cầu Hai Khối ABC-03",
-        category: "haikhoi",
-        price: 2200000,
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85",
-        description: "Thiết kế đơn giản, tiện lợi và tiết kiệm."
-    },
-    {
-        id: 4,
-        name: "Bồn Cầu Hai Khối ABC-04",
-        category: "haikhoi",
-        price: 2800000,
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85",
-        description: "Kiểu dáng thanh lịch, dễ dàng lắp đặt."
-    },
-    {
-        id: 5,
-        name: "Bồn Cầu Thông Minh ABC-05",
-        category: "thongminh",
-        price: 8500000,
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=85",
-        description: "Dòng sản phẩm thông minh, tiện nghi."
-    },
-    {
-        id: 6,
-        name: "Bồn Cầu Thông Minh ABC-06",
-        category: "thongminh",
-        price: 12500000,
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85",
-        description: "Phong cách cao cấp, hiện đại và tinh tế."
-    }
-];
-
-// GIỎ HÀNG
-let cart = [];
-
-function formatMoney(number) {
-    return number.toLocaleString("vi-VN") + "đ";
-}
-
-// HIỂN THỊ SẢN PHẨM
-function showProducts() {
-    let keyword = document.getElementById("search").value.toLowerCase();
-    let category = document.getElementById("category").value;
-
-    let list = products.filter(function(product) {
-        let matchName = product.name.toLowerCase().includes(keyword);
-        let matchCategory = category === "all" || product.category === category;
-
-        return matchName && matchCategory;
-    });
-
-    let html = "";
-
-    if (list.length === 0) {
-        html = "<p>Không tìm thấy sản phẩm phù hợp.</p>";
-    } else {
-        list.forEach(function(product) {
-            html += `
-                <div class="product-card">
-                    <img src="${product.image}" alt="${product.name}">
-                    <div class="product-info">
-                        <small>ABC COLLECTION</small>
-                        <h3>${product.name}</h3>
-                        <p>${product.description}</p>
-                        <div class="price">${formatMoney(product.price)}</div>
-                        <button class="add-button"
-                            onclick="addToCart(${product.id})">
-                            THÊM VÀO GIỎ HÀNG
-                        </button>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    document.getElementById("product-list").innerHTML = html;
-}
-
-// THÊM SẢN PHẨM
-function addToCart(id) {
-    let product = products.find(function(item) {
-        return item.id === id;
-    });
-
-    let item = cart.find(function(item) {
-        return item.id === id;
-    });
-
-    if (item) {
-        item.quantity++;
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            quantity: 1
-        });
-    }
-
-    updateCart();
-    showToast("Đã thêm sản phẩm vào giỏ hàng!");
-}
-
-// CẬP NHẬT GIỎ HÀNG
-function updateCart() {
-    let html = "";
-    let total = 0;
-    let count = 0;
-
-    cart.forEach(function(item) {
-        let money = item.price * item.quantity;
-        total += money;
-        count += item.quantity;
-
-        html += `
-            <div class="cart-item">
-                <div>
-                    <strong>${item.name}</strong>
-                    <p>${formatMoney(item.price)} × ${item.quantity}</p>
-                    <p>Thành tiền: ${formatMoney(money)}</p>
-                </div>
-
-                <button onclick="removeItem(${item.id})">
-                    Xóa
-                </button>
+                <a href="#lien-he" class="nut-chinh">
+                    LIÊN HỆ NGAY
+                </a>
             </div>
-        `;
-    });
 
-    if (cart.length === 0) {
-        html = "<p style='padding:25px 0;color:#777;'>Giỏ hàng đang trống.</p>";
-    }
+        </div>
+    </section>
 
-    document.getElementById("cart-items").innerHTML = html;
-    document.getElementById("cart-count").innerText = count;
-    document.getElementById("total").innerText = formatMoney(total);
-}
+    <!-- SAN PHAM -->
+    <section class="khu-vuc khu-vuc-san-pham" id="san-pham">
 
-// XÓA SẢN PHẨM
-function removeItem(id) {
-    cart = cart.filter(function(item) {
-        return item.id !== id;
-    });
+        <div class="tieu-de-khu-vuc">
+            <small>SẢN PHẨM CỦA CHÚNG TÔI</small>
+            <h2>Sản Phẩm Nổi Bật</h2>
+            <p>
+                Khám phá các mẫu bồn cầu hiện đại dành cho gia đình bạn
+            </p>
+        </div>
 
-    updateCart();
-}
+        <div class="khu-vuc-tim-kiem">
 
-// MỞ GIỎ HÀNG
-function openCart() {
-    document.getElementById("cart-panel").classList.add("active");
-}
+            <input
+                type="text"
+                id="tim-kiem"
+                placeholder="Tìm kiếm sản phẩm..."
+                oninput="hienThiSanPham()">
 
-// ĐÓNG GIỎ HÀNG
-function closeCart() {
-    document.getElementById("cart-panel").classList.remove("active");
-}
+            <select
+                id="loai-san-pham"
+                onchange="hienThiSanPham()">
 
-// THÔNG BÁO
-function showToast(message) {
-    let toast = document.getElementById("toast");
+                <option value="tat-ca">Tất cả sản phẩm</option>
+                <option value="mot-khoi">Bồn cầu một khối</option>
+                <option value="hai-khoi">Bồn cầu hai khối</option>
+                <option value="thong-minh">Bồn cầu thông minh</option>
 
-    toast.innerText = message;
-    toast.classList.add("show");
+            </select>
 
-    setTimeout(function() {
-        toast.classList.remove("show");
-    }, 2200);
-}
+        </div>
 
-// ĐẶT HÀNG
-function order(event) {
-    event.preventDefault();
+        <div class="danh-sach-san-pham" id="danh-sach-san-pham">
+        </div>
 
-    if (cart.length === 0) {
-        showToast("Vui lòng thêm sản phẩm vào giỏ hàng!");
-        return;
-    }
+    </section>
 
-    let name = document.getElementById("customer-name").value;
-    let phone = document.getElementById("customer-phone").value;
-    let address = document.getElementById("customer-address").value;
+    <!-- UU DIEM -->
+    <section class="khu-vuc">
 
-    let total = 0;
+        <div class="tieu-de-khu-vuc">
+            <small>ĐỒNG HÀNH CÙNG ABC</small>
+            <h2>Vì Sao Chọn Chúng Tôi?</h2>
+        </div>
 
-    cart.forEach(function(item) {
-        total += item.price * item.quantity;
-    });
+        <div class="danh-sach-uu-diem">
 
-    alert(
-        "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
-        "Khách hàng: " + name + "\n" +
-        "Số điện thoại: " + phone + "\n" +
-        "Địa chỉ: " + address + "\n" +
-        "Tổng tiền: " + formatMoney(total) + "\n\n" +
-        "Cảm ơn quý khách đã lựa chọn ABC!"
-    );
+            <div class="the-uu-diem">
+                <div class="bieu-tuong">✦</div>
+                <h3>Sản Phẩm Chất Lượng</h3>
+                <p>
+                    Chú trọng chất lượng, thiết kế và độ bền
+                    của từng sản phẩm.
+                </p>
+            </div>
 
-    cart = [];
-    updateCart();
-    closeCart();
+            <div class="the-uu-diem">
+                <div class="bieu-tuong">◇</div>
+                <h3>Giá Cả Hợp Lý</h3>
+                <p>
+                    Nhiều mẫu mã và phân khúc giá phù hợp
+                    với nhu cầu khách hàng.
+                </p>
+            </div>
 
-    document.querySelector(".order-form").reset();
-}
+            <div class="the-uu-diem">
+                <div class="bieu-tuong">✓</div>
+                <h3>Tư Vấn Tận Tình</h3>
+                <p>
+                    Hỗ trợ khách hàng lựa chọn sản phẩm phù hợp
+                    với không gian.
+                </p>
+            </div>
 
-// CHẠY WEBSITE
-showProducts();
-updateCart();
+        </div>
+    </section>
 
-</script>
+    <!-- LIEN HE -->
+    <section class="khu-vuc lien-he" id="lien-he">
+
+        <small style="color:#d5b47e;letter-spacing:3px;">
+            THÔNG TIN LIÊN HỆ
+        </small>
+
+        <h2>Liên Hệ Với Chúng Tôi</h2>
+
+        <p>
+            <strong>
+                CÔNG TY TNHH TRANG TRÍ NỘI THẤT ABC
+            </strong>
+        </p>
+
+        <p>Địa chỉ: Vui lòng cập nhật địa chỉ công ty</p>
+        <p>Hotline: 09xx xxx xxx</p>
+        <p>Email: abc@gmail.com</p>
+
+        <a href="#san-pham" class="nut-chinh">
+            XEM SẢN PHẨM
+        </a>
+
+    </section>
+
+    <!-- CHAN TRANG -->
+    <footer>
+        © 2026 Công ty TNHH Trang Trí Nội Thất ABC.
+        Bản quyền thuộc về công ty.
+    </footer>
+
+    <!-- KHUNG GIO HANG -->
+    <div class="khung-gio-hang" id="khung-gio-hang">
+
+        <div class="dau-gio-hang">
+            <h2>Giỏ hàng của bạn</h2>
+
+            <button class="nut-dong" onclick="dongGioHang()">
+                ×
+            </button>
+        </div>
+
+        <div id="danh-sach-trong-gio"></div>
+
+        <div class="tong-tien">
+            Tổng tiền: <span id="tong-tien">0đ</span>
+        </div>
+
+        <h3 style="margin-bottom:15px;">
+            Thông tin đặt hàng
+        </h3>
+
+        <form class="form-dat-hang" onsubmit="datHang(event)">
+
+            <input
+                type="text"
+                id="ho-ten"
+                placeholder="Họ và tên"
+                required>
+
+            <input
+                type="tel"
+                id="so-dien-thoai"
+                placeholder="Số điện thoại"
+                required>
+
+            <textarea
+                id="dia-chi"
+                placeholder="Địa chỉ nhận hàng"
+                required></textarea>
+
+            <button type="submit">
+                XÁC NHẬN ĐẶT HÀNG
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- THONG BAO -->
+    <div class="thong-bao" id="thong-bao"></div>
+
+    <script>
+
+        // DANH SACH SAN PHAM
+        const danhSachSanPham = [
+            {
+                maSanPham: 1,
+                tenSanPham: "Bồn Cầu Một Khối ABC-01",
+                loaiSanPham: "mot-khoi",
+                giaBan: 3500000,
+                hinhAnh: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=85",
+                moTa: "Thiết kế liền khối sang trọng, dễ vệ sinh."
+            },
+            {
+                maSanPham: 2,
+                tenSanPham: "Bồn Cầu Một Khối ABC-02",
+                loaiSanPham: "mot-khoi",
+                giaBan: 4200000,
+                hinhAnh: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=85",
+                moTa: "Kiểu dáng hiện đại, phù hợp nhiều không gian."
+            },
+            {
+                maSanPham: 3,
+                tenSanPham: "Bồn Cầu Hai Khối ABC-03",
+                loaiSanPham: "hai-khoi",
+                giaBan: 2200000,
+                hinhAnh: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85",
+                moTa: "Thiết kế đơn giản, tiện lợi và tiết kiệm."
+            },
+            {
+                maSanPham: 4,
+                tenSanPham: "Bồn Cầu Hai Khối ABC-04",
+                loaiSanPham: "hai-khoi",
+                giaBan: 2800000,
+                hinhAnh: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85",
+                moTa: "Kiểu dáng thanh lịch, dễ dàng lắp đặt."
+            },
+            {
+                maSanPham: 5,
+                tenSanPham: "Bồn Cầu Thông Minh ABC-05",
+                loaiSanPham: "thong-minh",
+                giaBan: 8500000,
+                hinhAnh: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=85",
+                moTa: "Dòng sản phẩm thông minh, tiện nghi."
+            },
+            {
+                maSanPham: 6,
+                tenSanPham: "Bồn Cầu Thông Minh ABC-06",
+                loaiSanPham: "thong-minh",
+                giaBan: 12500000,
+                hinhAnh: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85",
+                moTa: "Phong cách cao cấp, hiện đại và tinh tế."
+            }
+        ];
+
+        // KHOI TAO GIO HANG
+        let gioHang = [];
+
+        // DINH DANG TIEN
+        function dinhDangTien(soTien) {
+            return soTien.toLocaleString("vi-VN") + "đ";
+        }
+
+        // HIEN THI SAN PHAM
+        function hienThiSanPham() {
+
+            let tuKhoa = document
+                .getElementById("tim-kiem")
+                .value.toLowerCase();
+
+            let loaiDuocChon = document
+                .getElementById("loai-san-pham")
+                .value;
+
+            let danhSachLoc = danhSachSanPham.filter(function(sanPham) {
+
+                let dungTen = sanPham.tenSanPham
+                    .toLowerCase()
+                    .includes(tuKhoa);
+
+                let dungLoai = loaiDuocChon === "tat-ca" ||
+                    sanPham.loaiSanPham === loaiDuocChon;
+
+                return dungTen && dungLoai;
+            });
+
+            let noiDung = "";
+
+            if (danhSachLoc.length === 0) {
+
+                noiDung = "<p>Không tìm thấy sản phẩm phù hợp.</p>";
+
+            } else {
+
+                danhSachLoc.forEach(function(sanPham) {
+
+                    noiDung += `
+                        <div class="the-san-pham">
+
+                            <img
+                                src="${sanPham.hinhAnh}"
+                                alt="${sanPham.tenSanPham}">
+
+                            <div class="thong-tin-san-pham">
+
+                                <small>SẢN PHẨM ABC</small>
+
+                                <h3>${sanPham.tenSanPham}</h3>
+
+                                <p>${sanPham.moTa}</p>
+
+                                <div class="gia-ban">
+                                    ${dinhDangTien(sanPham.giaBan)}
+                                </div>
+
+                                <button
+                                    class="nut-them-gio"
+                                    onclick="themVaoGioHang(${sanPham.maSanPham})">
+
+                                    THÊM VÀO GIỎ HÀNG
+
+                                </button>
+
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById("danh-sach-san-pham").innerHTML = noiDung;
+        }
+
+        // THEM SAN PHAM VAO GIO HANG
+        function themVaoGioHang(maSanPham) {
+
+            let sanPham = danhSachSanPham.find(function(item) {
+                return item.maSanPham === maSanPham;
+            });
+
+            let sanPhamTrongGio = gioHang.find(function(item) {
+                return item.maSanPham === maSanPham;
+            });
+
+            if (sanPhamTrongGio) {
+
+                sanPhamTrongGio.soLuong++;
+
+            } else {
+
+                gioHang.push({
+                    maSanPham: sanPham.maSanPham,
+                    tenSanPham: sanPham.tenSanPham,
+                    giaBan: sanPham.giaBan,
+                    soLuong: 1
+                });
+
+            }
+
+            capNhatGioHang();
+
+            hienThongBao("Đã thêm sản phẩm vào giỏ hàng!");
+        }
+
+        // CAP NHAT GIO HANG
+        function capNhatGioHang() {
+
+            let noiDung = "";
+            let tongTien = 0;
+            let tongSoLuong = 0;
+
+            gioHang.forEach(function(sanPham) {
+
+                let thanhTien = sanPham.giaBan * sanPham.soLuong;
+
+                tongTien += thanhTien;
+                tongSoLuong += sanPham.soLuong;
+
+                noiDung += `
+                    <div class="san-pham-trong-gio">
+
+                        <div>
+
+                            <strong>${sanPham.tenSanPham}</strong>
+
+                            <p>
+                                ${dinhDangTien(sanPham.giaBan)}
+                                × ${sanPham.soLuong}
+                            </p>
+
+                            <p>
+                                Thành tiền: ${dinhDangTien(thanhTien)}
+                            </p>
+
+                        </div>
+
+                        <button onclick="xoaSanPham(${sanPham.maSanPham})">
+                            Xóa
+                        </button>
+
+                    </div>
+                `;
+            });
+
+            if (gioHang.length === 0) {
+
+                noiDung = `
+                    <p style="padding:25px 0;color:#777;">
+                        Giỏ hàng đang trống.
+                    </p>
+                `;
+
+            }
+
+            document.getElementById("danh-sach-trong-gio").innerHTML = noiDung;
+
+            document.getElementById("so-luong-gio").innerText = tongSoLuong;
+
+            document.getElementById("tong-tien").innerText =
+                dinhDangTien(tongTien);
+        }
+
+        // XOA SAN PHAM KHOI GIO HANG
+        function xoaSanPham(maSanPham) {
+
+            gioHang = gioHang.filter(function(sanPham) {
+                return sanPham.maSanPham !== maSanPham;
+            });
+
+            capNhatGioHang();
+
+            hienThongBao("Đã xóa sản phẩm khỏi giỏ hàng!");
+        }
+
+        // MO GIO HANG
+        function moGioHang() {
+
+            document
+                .getElementById("khung-gio-hang")
+                .classList.add("dang-mo");
+
+        }
+
+        // DONG GIO HANG
+        function dongGioHang() {
+
+            document
+                .getElementById("khung-gio-hang")
+                .classList.remove("dang-mo");
+
+        }
+
+        // HIEN THI THONG BAO
+        function hienThongBao(noiDung) {
+
+            let hopThongBao = document.getElementById("thong-bao");
+
+            hopThongBao.innerText = noiDung;
+
+            hopThongBao.classList.add("hien-thi");
+
+            setTimeout(function() {
+
+                hopThongBao.classList.remove("hien-thi");
+
+            }, 2200);
+        }
+
+        // XAC NHAN DAT HANG
+        function datHang(suKien) {
+
+            suKien.preventDefault();
+
+            if (gioHang.length === 0) {
+
+                hienThongBao("Vui lòng thêm sản phẩm vào giỏ hàng!");
+
+                return;
+            }
+
+            let hoTen = document.getElementById("ho-ten").value;
+
+            let soDienThoai = document.getElementById("so-dien-thoai").value;
+
+            let diaChi = document.getElementById("dia-chi").value;
+
+            let tongTien = 0;
+
+            gioHang.forEach(function(sanPham) {
+
+                tongTien += sanPham.giaBan * sanPham.soLuong;
+
+            });
+
+            alert(
+                "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
+                "Khách hàng: " + hoTen + "\n" +
+                "Số điện thoại: " + soDienThoai + "\n" +
+                "Địa chỉ: " + diaChi + "\n" +
+                "Tổng tiền: " + dinhDangTien(tongTien) + "\n\n" +
+                "Cảm ơn quý khách đã lựa chọn ABC!"
+            );
+
+            gioHang = [];
+
+            capNhatGioHang();
+
+            dongGioHang();
+
+            document.querySelector(".form-dat-hang").reset();
+
+        }
+
+        // KHOI DONG WEBSITE
+        hienThiSanPham();
+
+        capNhatGioHang();
+
+    </script>
 
 </body>
 </html>
